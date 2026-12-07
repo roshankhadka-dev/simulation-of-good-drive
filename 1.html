@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Does Google Drive Work?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#1f2937;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(135deg,#1a73e8,#4285f4);
+    color:white;
+    padding:30px 20px;
+    text-align:center;
+}
+
+header h1{
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+header p{
+    font-size:16px;
+    opacity:.95;
+}
+
+/* MAIN */
+.container{
+    width:92%;
+    max-width:1250px;
+    margin:30px auto;
+}
+
+/* FLOW */
+.flow{
+    display:grid;
+    grid-template-columns:1fr 1.2fr 1fr;
+    gap:20px;
+    align-items:center;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    border:1px solid #e5e7eb;
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#1a73e8;
+}
+
+.device-icon{
+    font-size:55px;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.file-box{
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    padding:15px;
+    margin-top:15px;
+}
+
+.file-name{
+    font-weight:bold;
+    margin-bottom:5px;
+}
+
+.file-info{
+    font-size:13px;
+    color:#64748b;
+}
+
+/* CENTER CLOUD */
+.cloud{
+    text-align:center;
+}
+
+.cloud-icon{
+    font-size:70px;
+    margin-bottom:10px;
+}
+
+.server-container{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.server{
+    background:#eef4ff;
+    border:1px solid #c7d8ff;
+    padding:15px;
+    border-radius:12px;
+    min-width:100px;
+}
+
+.server span{
+    display:block;
+    font-size:30px;
+    margin-bottom:5px;
+}
+
+.arrow{
+    text-align:center;
+    font-size:35px;
+    color:#1a73e8;
+}
+
+/* PROGRESS */
+.progress-box{
+    margin-top:20px;
+}
+
+.progress{
+    height:12px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#34a853;
+    transition:width .2s;
+}
+
+.status{
+    margin-top:10px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+/* BUTTON */
+button{
+    border:none;
+    border-radius:10px;
+    padding:12px 18px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+    transition:.2s;
+}
+
+.upload-btn{
+    background:#1a73e8;
+    color:white;
+    width:100%;
+    margin-top:15px;
+}
+
+.upload-btn:hover{
+    background:#1557b0;
+}
+
+.open-btn{
+    background:#34a853;
+    color:white;
+    width:100%;
+    margin-top:12px;
+}
+
+.open-btn:disabled{
+    background:#cbd5e1;
+    cursor:not-allowed;
+}
+
+/* EXPLANATION */
+.section{
+    margin-top:30px;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:27px;
+}
+
+.explanation-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.explanation{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+}
+
+.explanation h3{
+    color:#1a73e8;
+    margin-bottom:12px;
+}
+
+.explanation ul{
+    padding-left:20px;
+    line-height:1.8;
+}
+
+/* ORGANIZATION */
+.organization{
+    background:white;
+    margin-top:30px;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+}
+
+.system-flow{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:25px;
+}
+
+.system-box{
+    padding:18px 25px;
+    border-radius:12px;
+    background:#eef4ff;
+    border:1px solid #c7d8ff;
+    font-weight:bold;
+}
+
+.system-arrow{
+    font-size:25px;
+    color:#1a73e8;
+}
+
+/* PROCESS */
+.process{
+    background:white;
+    margin-top:30px;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.step{
+    text-align:center;
+    padding:20px 10px;
+    background:#f8fafc;
+    border-radius:12px;
+    border:1px solid #e2e8f0;
+}
+
+.step-number{
+    background:#1a73e8;
+    color:white;
+    width:35px;
+    height:35px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:50%;
+    margin:0 auto 10px;
+    font-weight:bold;
+}
+
+/* PRESENTATION NOTE */
+.note{
+    margin-top:30px;
+    background:#fff8e1;
+    border-left:5px solid #fbbc04;
+    padding:20px;
+    border-radius:10px;
+    line-height:1.7;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.75);
+    z-index:1000;
+    overflow:auto;
+    padding:30px 15px;
+}
+
+.modal.show{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.document{
+    width:100%;
+    max-width:850px;
+    background:white;
+    margin:auto;
+    border-radius:12px;
+    box-shadow:0 20px 60px rgba(0,0,0,.3);
+    overflow:hidden;
+}
+
+.document-toolbar{
+    background:#f8fafc;
+    border-bottom:1px solid #e5e7eb;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:2;
+}
+
+.document-toolbar strong{
+    color:#334155;
+}
+
+.toolbar-buttons{
+    display:flex;
+    gap:8px;
+}
+
+.print-btn{
+    background:#1a73e8;
+    color:white;
+}
+
+.close-btn{
+    background:#ef4444;
+    color:white;
+}
+
+.assignment{
+    padding:55px;
+    line-height:1.7;
+}
+
+.assignment-header{
+    text-align:center;
+    border-bottom:2px solid #1a73e8;
+    padding-bottom:25px;
+    margin-bottom:30px;
+}
+
+.assignment-header h1{
+    color:#1a73e8;
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.assignment-header h2{
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+.assignment-meta{
+    color:#64748b;
+    font-size:14px;
+}
+
+.assignment h3{
+    color:#1a73e8;
+    margin-top:28px;
+    margin-bottom:10px;
+}
+
+.assignment p{
+    margin-bottom:12px;
+    text-align:justify;
+}
+
+.assignment ul{
+    padding-left:25px;
+    margin-bottom:15px;
+}
+
+.diagram{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:25px 0;
+}
+
+.diagram-box{
+    padding:15px 20px;
+    border:2px solid #1a73e8;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+    background:#f5f9ff;
+}
+
+.diagram-arrow{
+    font-size:25px;
+    color:#1a73e8;
+}
+
+.highlight{
+    background:#f1f5f9;
+    padding:18px;
+    border-left:4px solid #1a73e8;
+    border-radius:6px;
+    margin:15px 0;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    margin-top:30px;
+    color:#64748b;
+}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+    .flow{
+        grid-template-columns:1fr;
+    }
+
+    .arrow{
+        transform:rotate(90deg);
+    }
+
+    .explanation-grid{
+        grid-template-columns:1fr;
+    }
+
+    .steps{
+        grid-template-columns:1fr;
+    }
+
+    .assignment{
+        padding:30px 20px;
+    }
+}
+
+/* PRINT */
+@media print{
+    body *{
+        visibility:hidden;
+    }
+
+    .modal,
+    .modal *{
+        visibility:visible;
+    }
+
+    .modal{
+        position:absolute;
+        background:white;
+        padding:0;
+    }
+
+    .document{
+        box-shadow:none;
+        max-width:none;
+    }
+
+    .document-toolbar{
+        display:none;
+    }
+
+    .assignment{
+        padding:30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>How Does Google Drive Work?</h1>
+    <p>Operating System + Distributed System + Real-World Demonstration</p>
+</header>
+
+
+<div class="container">
+
+    <!-- MAIN FLOW -->
+    <div class="flow">
+
+        <!-- HOME COMPUTER -->
+        <div class="card">
+            <div class="device-icon">💻</div>
+
+            <h2>Home Computer</h2>
+
+            <p>
+                The student creates and saves an assignment on the computer.
+                The Operating System manages the file and prepares it for upload.
+            </p>
+
+            <div class="file-box">
+                <div class="file-name">📄 OS_Assignment.pdf</div>
+                <div class="file-info">
+                    2.4 MB • PDF Document
+                </div>
+            </div>
+
+            <button class="upload-btn" onclick="startUpload()">
+                ☁️ Upload to Google Drive
+            </button>
+
+            <div class="progress-box">
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="status" id="uploadStatus">
+                    Waiting for upload...
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ARROW -->
+        <div class="arrow">
+            ➡️
+        </div>
+
+
+        <!-- GOOGLE DRIVE -->
+        <div class="card cloud">
+
+            <div class="cloud-icon">☁️</div>
+
+            <h2>Google Drive</h2>
+
+            <p>
+                Google Drive stores the file using Google's
+                distributed system and data centers.
+            </p>
+
+            <div class="server-container">
+
+                <div class="server">
+                    <span>🖥️</span>
+                    Server 1
+                </div>
+
+                <div class="server">
+                    <span>🖥️</span>
+                    Server 2
+                </div>
+
+                <div class="server">
+                    <span>🖥️</span>
+                    Server 3
+                </div>
+
+            </div>
+
+            <div class="highlight">
+                The file can be accessed from different computers
+                through the Internet.
+            </div>
+
+        </div>
+
+
+        <!-- ARROW -->
+        <div class="arrow">
+            ➡️
+        </div>
+
+
+        <!-- COLLEGE COMPUTER -->
+        <div class="card">
+
+            <div class="device-icon">🖥️</div>
+
+            <h2>College Computer</h2>
+
+            <p>
+                The student logs into Google Drive and accesses
+                the same file from another computer.
+            </p>
+
+            <div class="file-box" id="collegeFile">
+
+                <div class="file-name">
+                    🔒 No file available
+                </div>
+
+                <div class="file-info">
+                    Upload the file first.
+                </div>
+
+            </div>
+
+            <button
+                class="open-btn"
+                id="openButton"
+                onclick="openAssignment()"
+                disabled>
+                📂 Open File
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- OPERATING SYSTEM -->
+    <div class="section">
+
+        <h2 class="section-title">
+            Role of the Operating System
+        </h2>
+
+        <div class="explanation">
+
+            <h3>💻 What does the OS do?</h3>
+
+            <ul>
+                <li>Manages files and folders.</li>
+                <li>Controls storage devices.</li>
+                <li>Manages memory and CPU resources.</li>
+                <li>Provides the browser/network access.</li>
+                <li>Reads the file from local storage.</li>
+                <li>Helps applications communicate with hardware.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- DISTRIBUTED SYSTEM -->
+    <div class="section">
+
+        <h2 class="section-title">
+            Role of the Distributed System
+        </h2>
+
+        <div class="explanation">
+
+            <h3>☁️ What does the Distributed System do?</h3>
+
+            <ul>
+                <li>Stores files on multiple networked servers.</li>
+                <li>Uses data centers in different locations.</li>
+                <li>Allows users to access files from different devices.</li>
+                <li>Provides reliability and availability.</li>
+                <li>Handles large numbers of users simultaneously.</li>
+                <li>Synchronizes files across devices.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPUTER SYSTEM ORGANIZATION -->
+    <div class="organization">
+
+        <h2 class="section-title">
+            Computer System Organization
+        </h2>
+
+        <p style="text-align:center;">
+            A computer system consists of several components that
+            work together to process, store and communicate information.
+        </p>
+
+        <div class="system-flow">
+
+            <div class="system-box">
+                ⌨️ Input
+            </div>
+
+            <div class="system-arrow">
+                →
+            </div>
+
+            <div class="system-box">
+                🧠 CPU
+            </div>
+
+            <div class="system-arrow">
+                ↔
+            </div>
+
+            <div class="system-box">
+                🧮 Memory
+            </div>
+
+            <div class="system-arrow">
+                →
+            </div>
+
+            <div class="system-box">
+                🖥️ Output
+            </div>
+
+        </div>
+
+        <div class="system-flow">
+
+            <div class="system-box">
+                💾 Secondary Storage
+            </div>
+
+            <div class="system-arrow">
+                ↔
+            </div>
+
+            <div class="system-box">
+                🧠 CPU
+            </div>
+
+            <div class="system-arrow">
+                ↔
+            </div>
+
+            <div class="system-box">
+                🌐 Network
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROCESS -->
+    <div class="process">
+
+        <h2 class="section-title">
+            Complete Google Drive Process
+        </h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <b>Create File</b>
+                <p>Student creates OS assignment.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <b>OS Manages File</b>
+                <p>OS stores and manages the file.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <b>Upload</b>
+                <p>File travels through Internet.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <b>Distributed Storage</b>
+                <p>Google stores the file on its infrastructure.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <b>Access</b>
+                <p>College computer opens the same file.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PRESENTATION NOTE -->
+    <div class="note">
+
+        <b>🎤 Presentation Explanation:</b>
+
+        <br><br>
+
+        "First, the student creates an OS assignment on the home computer.
+        The Operating System manages the file and helps the browser upload it
+        through the Internet. Google Drive uses a distributed system consisting
+        of many networked servers to store and manage the file. Later, when the
+        student goes to college, they can log into the same Google Drive account
+        from another computer and access the same file."
+
+        <br><br>
+
+        <b>Important:</b>
+        This website is a simulation for our presentation.
+        The actual Google Drive service uses real distributed infrastructure.
+
+    </div>
+
+</div>
+
+
+<footer>
+    Team Presentation • Operating System & Distributed System
+</footer>
+
+
+<!-- ============================= -->
+<!-- ASSIGNMENT VIEWER MODAL -->
+<!-- ============================= -->
+
+<div class="modal" id="assignmentModal">
+
+    <div class="document">
+
+        <div class="document-toolbar">
+
+            <strong>
+                📄 OS_Assignment.pdf
+            </strong>
+
+            <div class="toolbar-buttons">
+
+                <button class="print-btn" onclick="printAssignment()">
+                    🖨️ Print / Save PDF
+                </button>
+
+                <button class="close-btn" onclick="closeAssignment()">
+                    ✕ Close
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="assignment">
+
+            <div class="assignment-header">
+
+                <h1>Computer System Organization</h1>
+
+                <h2>Operating Systems Assignment</h2>
+
+                <div class="assignment-meta">
+                    File: OS_Assignment.pdf
+                    <br>
+                    Topic: Computer System Organization
+                </div>
+
+            </div>
+
+
+            <h3>1. Introduction</h3>
+
+            <p>
+                A computer system is an electronic system that accepts data,
+                processes it according to instructions, stores information,
+                and produces useful output. Computer System Organization
+                describes how the major components of a computer are arranged
+                and how they communicate with each other.
+            </p>
+
+            <p>
+                The major components include the Central Processing Unit,
+                memory, input/output devices, storage devices and
+                communication systems.
+            </p>
+
+
+            <h3>2. Basic Organization of a Computer System</h3>
+
+            <p>
+                A computer system can be broadly divided into input,
+                processing, memory, storage and output components.
+                These components work together to execute programs
+                and process data.
+            </p>
+
+
+            <div class="diagram">
+
+                <div class="diagram-box">
+                    ⌨️ Input Unit
+                </div>
+
+                <div class="diagram-arrow">
+                    →
+                </div>
+
+                <div class="diagram-box">
+                    🧠 CPU
+                </div>
+
+                <div class="diagram-arrow">
+                    ↔
+                </div>
+
+                <div class="diagram-box">
+                    💾 Memory
+                </div>
+
+                <div class="diagram-arrow">
+                    →
+                </div>
+
+                <div class="diagram-box">
+                    🖥️ Output Unit
+                </div>
+
+            </div>
+
+
+            <h3>3. Central Processing Unit (CPU)</h3>
+
+            <p>
+                The Central Processing Unit is commonly known as the brain
+                of the computer. It executes instructions, performs
+                calculations and controls other components of the system.
+            </p>
+
+            <p>The CPU mainly consists of:</p>
+
+            <ul>
+                <li>
+                    <b>Arithmetic Logic Unit (ALU):</b>
+                    Performs arithmetic and logical operations.
+                </li>
+
+                <li>
+                    <b>Control Unit (CU):</b>
+                    Controls and coordinates the activities of the computer.
+                </li>
+
+                <li>
+                    <b>Registers:</b>
+                    Small, high-speed storage locations inside the CPU.
+                </li>
+            </ul>
+
+
+            <h3>4. Memory Organization</h3>
+
+            <p>
+                Memory stores programs, instructions and data required
+                by the CPU. Computer memory can be organized into
+                different levels according to speed, capacity and cost.
+            </p>
+
+            <ul>
+                <li>
+                    <b>Cache Memory:</b>
+                    Very fast memory located close to or inside the CPU.
+                </li>
+
+                <li>
+                    <b>RAM:</b>
+                    Temporary memory used while programs are running.
+                </li>
+
+                <li>
+                    <b>ROM:</b>
+                    Non-volatile memory containing permanent instructions.
+                </li>
+
+                <li>
+                    <b>Secondary Storage:</b>
+                    Includes SSDs and hard disks used for long-term storage.
+                </li>
+            </ul>
+
+
+            <h3>5. Input and Output Organization</h3>
+
+            <p>
+                Input devices allow users to provide data to a computer.
+                Examples include keyboards, mice, microphones and scanners.
+                Output devices present processed information to users.
+            </p>
+
+            <p>
+                Examples of output devices include monitors, printers
+                and speakers.
+            </p>
+
+
+            <h3>6. System Bus</h3>
+
+            <p>
+                A system bus is a communication pathway that connects
+                different components of a computer system.
+            </p>
+
+            <ul>
+
+                <li>
+                    <b>Data Bus:</b>
+                    Transfers actual data between components.
+                </li>
+
+                <li>
+                    <b>Address Bus:</b>
+                    Carries addresses that identify memory locations.
+                </li>
+
+                <li>
+                    <b>Control Bus:</b>
+                    Carries control signals between components.
+                </li>
+
+            </ul>
+
+
+            <h3>7. How Components Work Together</h3>
+
+            <p>
+                When a user opens a file, the operating system receives
+                the request and communicates with storage and memory.
+                The required data is loaded into memory, where the CPU
+                processes the instructions. The result is then sent to
+                the output device, such as the monitor.
+            </p>
+
+            <div class="highlight">
+
+                <b>Example:</b>
+
+                When the student opens
+                <b>OS_Assignment.pdf</b>, the Operating System manages
+                the file request, storage system, memory, CPU and display
+                so that the document can be shown on the screen.
+
+            </div>
+
+
+            <h3>8. Conclusion</h3>
+
+            <p>
+                Computer System Organization explains how the major
+                components of a computer system work together.
+                The CPU processes instructions, memory stores temporary
+                information, storage keeps data permanently, and input/output
+                devices allow communication with the user.
+            </p>
+
+            <p>
+                Understanding computer organization helps us understand
+                how an operating system manages hardware resources and
+                how applications perform their tasks efficiently.
+            </p>
+
+
+            <div style="
+                margin-top:40px;
+                padding-top:20px;
+                border-top:1px solid #ddd;
+                text-align:center;
+                color:#64748b;
+                font-size:13px;
+            ">
+                End of Assignment
+                <br>
+                OS_Assignment.pdf • Computer System Organization
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let uploaded = false;
+
+
+/* ============================= */
+/* UPLOAD SIMULATION */
+/* ============================= */
+
+function startUpload(){
+
+    if(uploaded){
+        return;
+    }
+
+    const progressBar =
+        document.getElementById("progressBar");
+
+    const uploadStatus =
+        document.getElementById("uploadStatus");
+
+    const collegeFile =
+        document.getElementById("collegeFile");
+
+    const openButton =
+        document.getElementById("openButton");
+
+    let progress = 0;
+
+    uploadStatus.innerHTML =
+        "☁️ Uploading OS_Assignment.pdf...";
+
+    const interval = setInterval(function(){
+
+        progress += 5;
+
+        progressBar.style.width =
+            progress + "%";
+
+        if(progress >= 100){
+
+            clearInterval(interval);
+
+            uploaded = true;
+
+            uploadStatus.innerHTML =
+                "✅ Upload completed successfully!";
+
+            collegeFile.innerHTML = `
+
+                <div class="file-name">
+                    📄 OS_Assignment.pdf
+                </div>
+
+                <div class="file-info">
+                    Computer System Organization
+                    • Available ☁️
+                </div>
+
+            `;
+
+            openButton.disabled = false;
+
+            openButton.innerHTML =
+                "📂 Open OS Assignment";
+
+        }
+
+    },120);
+
+}
+
+
+/* ============================= */
+/* OPEN ASSIGNMENT */
+/* ============================= */
+
+function openAssignment(){
+
+    if(!uploaded){
+        return;
+    }
+
+    const openButton =
+        document.getElementById("openButton");
+
+    openButton.innerHTML =
+        "📖 Opening File...";
+
+    setTimeout(function(){
+
+        document
+            .getElementById("assignmentModal")
+            .classList.add("show");
+
+        openButton.innerHTML =
+            "📄 File Opened";
+
+    },500);
+
+}
+
+
+/* ============================= */
+/* CLOSE ASSIGNMENT */
+/* ============================= */
+
+function closeAssignment(){
+
+    document
+        .getElementById("assignmentModal")
+        .classList.remove("show");
+
+}
+
+
+/* ============================= */
+/* PRINT / SAVE AS PDF */
+/* ============================= */
+
+function printAssignment(){
+
+    window.print();
+
+}
+
+
+/* ============================= */
+/* ESC KEY TO CLOSE */
+/* ============================= */
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key === "Escape"){
+
+        closeAssignment();
+
+    }
+
+});
+
+
+/* ============================= */
+/* CLICK OUTSIDE DOCUMENT */
+/* ============================= */
+
+document
+    .getElementById("assignmentModal")
+    .addEventListener("click",function(event){
+
+        if(event.target === this){
+
+            closeAssignment();
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
